@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SEC081BCT036</title>
+</head>
+<body>
+
+    <h2>Registration Form</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <label>Full Name:</label>
+        <input type="text" id="name">
+        <span id="nameError" style="color:red"></span>
+
+        <br><br>
+
+        <label>Email:</label>
+        <input type="text" id="email">
+        <span id="emailError" style="color:red"></span>
+
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" id="password">
+        <span id="passwordError" style="color:red"></span>
+
+        <br><br>
+
+        <label>Confirm Password:</label>
+        <input type="password" id="confirmPassword">
+        <span id="confirmError" style="color:red"></span>
+
+        <br><br>
+
+        <label>Age:</label>
+        <input type="number" id="age">
+        <span id="ageError" style="color:red"></span>
+
+        <br><br>
+
+        <input type="checkbox" id="terms">
+        I agree to terms & conditions
+        <span id="termsError" style="color:red"></span>
+
+        <br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <script>
+
+        function validateForm() {
+
+            let isValid = true;
+
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+            let age = document.getElementById("age").value;
+
+            // Clear previous errors
+            document.querySelectorAll("span").forEach(function(error) {
+                error.innerText = "";
+            });
+
+            // Name validation
+            if (name.length < 3) {
+                document.getElementById("nameError").innerText =
+                    "Name must be at least 3 characters.";
+                isValid = false;
+            }
+
+            // Email validation
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (email === "") {
+                document.getElementById("emailError").innerText =
+                    "Email is required.";
+                isValid = false;
+            }
+            else if (!emailPattern.test(email)) {
+                document.getElementById("emailError").innerText =
+                    "Enter a valid email.";
+                isValid = false;
+            }
+
+            // Password validation
+            if (password.length < 6) {
+                document.getElementById("passwordError").innerText =
+                    "Password must be at least 6 characters.";
+                isValid = false;
+            }
+
+            // Confirm password validation
+            if (confirmPassword !== password) {
+                document.getElementById("confirmError").innerText =
+                    "Passwords do not match.";
+                isValid = false;
+            }
+
+            // Age validation
+            if (age === "" || Number(age) < 18) {
+                document.getElementById("ageError").innerText =
+                    "Age must be 18 or above.";
+                isValid = false;
+            }
+
+            // Checkbox validation
+            if (!document.getElementById("terms").checked) {
+                document.getElementById("termsError").innerText =
+                    "Please accept the terms.";
+                isValid = false;
+            }
+
+            if (isValid) {
+                alert("Registration successful!");
+            }
+
+            return false;
+        }
+
+    </script>
+
+</body>
+</html>
